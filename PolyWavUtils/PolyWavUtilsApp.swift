@@ -1,4 +1,3 @@
-import AppKit
 import SwiftUI
 
 @main
@@ -24,10 +23,5 @@ struct RootView: View {
                 .tabItem { Label("Playback", systemImage: "waveform.circle") }
         }
         .frame(minWidth: 680, minHeight: 640)
-        .onAppear {
-            // Helps the SwiftPM-built executable come to the foreground in dev.
-            NSApp.setActivationPolicy(.regular)
-            NSApp.activate(ignoringOtherApps: true)
-        }
     }
 }
