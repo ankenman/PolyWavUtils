@@ -1,32 +1,33 @@
-//
-//  PolyWavUtilsApp.swift
-//  PolyWavUtils
-//
-//  Created by Zachary Ankenman on 8/3/26.
-//
-
+import AppKit
 import SwiftUI
-import SwiftData
 
 @main
 struct PolyWavUtilsApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
-
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        WindowGroup("PolyWav Utils") {
+            RootView()
         }
-        .modelContainer(sharedModelContainer)
+        .windowResizability(.contentSize)
+    }
+}
+
+struct RootView: View {
+    var body: some View {
+        TabView {
+            CombineView()
+                .tabItem { Label("Combine", systemImage: "square.stack.3d.up.fill") }
+            SplitView()
+                .tabItem { Label("Split", systemImage: "square.split.1x2") }
+            TimecodeView()
+                .tabItem { Label("Timecode", systemImage: "timer") }
+            PlaybackView()
+                .tabItem { Label("Playback", systemImage: "waveform.circle") }
+        }
+        .frame(minWidth: 680, minHeight: 640)
+        .onAppear {
+            // Helps the SwiftPM-built executable come to the foreground in dev.
+            NSApp.setActivationPolicy(.regular)
+            NSApp.activate(ignoringOtherApps: true)
+        }
     }
 }
